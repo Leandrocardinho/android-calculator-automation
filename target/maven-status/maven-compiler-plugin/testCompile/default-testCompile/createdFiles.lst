@@ -1,0 +1,7 @@
+model\CalculadoraDDT.class
+pages\CalculadoraPage.class
+pages\CommonPage.class
+steps\Calculadora.class
+steps\RunnerTest.class
+steps\Hooks.class
+pages\Base.class

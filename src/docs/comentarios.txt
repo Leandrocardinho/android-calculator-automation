@@ -1,0 +1,7 @@
+#comando de teste
+mvn clean test -Dsurefire.includeJUnit5Engines=cucumber -Dcucumber.features="src/test/resources/features"
+
+#Forçando test com grue 
+mvn test -Dcucumber.options="src/test/resources/features --glue steps"
+
+mvn clean test -Dcucumber.features="src/test/resources/features/CalculadoraPage.feature"
