@@ -36,8 +36,6 @@ CommonPage: Centraliza a inicialização dos elementos via PageFactory com Appiu
 
 Pages (POM): Encapsula os seletores @AndroidFindBy e a lógica de interação.
 
-Diferencial: Lógica de teclado dinâmico via for-each, permitindo digitar qualquer sequência numérica (ex: 10, 100) sem mapeamento estático.
-
 Steps & Hooks: Orquestração do BDD e controle de @Before/@After.
 
 Model (DDT): Estrutura de dados para testes parametrizados via arquivo CSV.
