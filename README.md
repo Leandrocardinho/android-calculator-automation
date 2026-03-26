@@ -1,76 +1,58 @@
-📱 Android Calculator Automation (BDD + Appium)
-
-Projeto de automação de testes mobile para a calculadora Android utilizando Appium + Cucumber (BDD) com integração ao Sauce Labs.
-
-⸻
+📱 Android Calculator Automation (BDD + Appium + Allure)
+Projeto de automação de testes mobile para a calculadora Android utilizando Appium + Cucumber (BDD), com execução em nuvem (Sauce Labs) e relatórios dinâmicos (Allure Report).
 
 🚀 Tecnologias Utilizadas
-	•	Java
-	•	Appium (AndroidDriver / UiAutomator2)
-	•	Cucumber (BDD)
-	•	JUnit 5
-	•	Sauce Labs
-	•	Page Object Model (POM)
-	•	Maven
+Java 17
 
-⸻
+Appium (AndroidDriver / UiAutomator2)
 
-🎯 Objetivo
+Cucumber (BDD)
 
-Automatizar testes funcionais da calculadora Android validando operações matemáticas através de:
+JUnit 5
 
-	•	Cenários BDD (Gherkin)
-	•	Testes orientados a dados (DDT)
-	•	Execução em nuvem com Sauce Labs
+Allure Report (Relatórios detalhados)
 
-⸻
+Sauce Labs (Execução em nuvem)
+
+Page Object Model (POM)
+
+Maven
+
+📊 Relatórios e Visibilidade (Allure)
+O projeto está configurado com o Allure Framework, proporcionando:
+
+Step-by-Step Logging: Cada clique e ação no app é registrado com a anotação @Step.
+
+Screenshots: Captura automática da tela em caso de falhas (Screenshots on Failure).
+
+DDT Visibility: Visualização clara de cada variação de massa de dados vinda do CSV.
 
 🧠 Arquitetura do Projeto
+O projeto segue as melhores práticas de engenharia de software:
 
-O projeto segue boas práticas de automação:
+Base: Gerencia o ciclo de vida do driver e as Remote Capabilities do Sauce Labs.
 
-	•	Base - Responsável por inicializar e encerrar o driver do Appium, incluindo a configuração de capabilities e integração com o Sauce Labs.
-	
-	•	CommonPage - Classe base das páginas, responsável por:
-	•	Compartilhar a instância do driver
-	•	Inicializar os elementos utilizando PageFactory com AppiumFieldDecorator
-	
-	•	Pages (Page Object Model)
-	Contêm o mapeamento dos elementos da interface (@AndroidFindBy) e os métodos de interação com a aplicação, promovendo reutilização e manutenção facilitada.
-	
-	•	Steps (Cucumber)
-	Implementam os passos definidos nos cenários BDD (Gherkin), conectando as regras de negócio com as ações automatizadas.
-	
-	•	Hooks
-	Controlam o ciclo de execução dos testes:
-	•	@Before → inicializa o driver antes de cada cenário
-	•	@After → encerra a sessão após a execução
-	
-	•	Runner
-	Classe responsável por executar os cenários do Cucumber utilizando a engine do JUnit Platform.
-	
-	•	Model (DDT)
-	Representa a estrutura de dados utilizada nos testes parametrizados, permitindo execução com diferentes massas de dados via CSV.
-	
-  ⚙️ Configuração:
-  
-  Clone o projeto: git clone https://github.com/Leandrocardinho/android-calculator-automation.git
+CommonPage: Centraliza a inicialização dos elementos via PageFactory com AppiumFieldDecorator.
 
-  Configurar Sauce Labs
-  
-  No arquivo Base.java, substitua:
-  return new URL("SUA_CHAVE_AQUI");
+Pages (POM): Encapsula os seletores @AndroidFindBy e a lógica de interação.
 
-  Pela sua URL do Sauce Labs:
-  
-  https://<username>:<access_key>@ondemand.saucelabs.com:443/wd/hub
+Diferencial: Lógica de teclado dinâmico via for-each, permitindo digitar qualquer sequência numérica (ex: 10, 100) sem mapeamento estático.
 
-  Instalar dependências:
-  mvn clean install
+Steps & Hooks: Orquestração do BDD e controle de @Before/@After.
 
-  ▶️ Execução dos Testes
+Model (DDT): Estrutura de dados para testes parametrizados via arquivo CSV.
 
-Executar testes BDD:
-mvn test
-  
+⚙️ Como Executar
+Clone o projeto:
+git clone https://github.com/Leandrocardinho/android-calculator-automation.git
 
+Configurar Sauce Labs:
+No arquivo Base.java, insira sua URL do Sauce Labs:
+https://<user>:<key>@ondemand.saucelabs.com:443/wd/hub
+
+Executar os testes:
+mvn clean test -Dtest=Calculadora
+
+Gerar o Relatório Allure:
+Após o término dos testes, execute:
+allure serve target/allure-results
