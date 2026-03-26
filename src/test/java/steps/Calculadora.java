@@ -10,6 +10,7 @@ import io.cucumber.java.pt.Dado;
 import io.cucumber.java.pt.E;
 import io.cucumber.java.pt.Entao;
 import io.cucumber.java.pt.Quando;
+import io.qameta.allure.Allure;
 import model.CalculadoraDDT;
 import pages.Base;
 import pages.CalculadoraPage;
@@ -25,18 +26,18 @@ public class Calculadora  {
             assertTrue(page.verificarSeCalculadoraAbriu());
     }
     @Quando("seleciono o numero {int}")
-        public void seleciono_o_numero(Integer num) {
+        public void seleciono_o_numero(String num) {
           page.clicarNumero(num);
           
     }
     @E("escolho a soma")
         public void escolho_a_soma() {
-            page.clicarOperaçao();
+            page.clicarOperacao();
             
     }
 
     @E("seleciono o segundo numero {int}")
-    public void seleciono_o_segundo_numero(Integer num2){
+    public void seleciono_o_segundo_numero(String num2){
         page.clicarNumero(num2);
 
     }
@@ -60,7 +61,16 @@ public class Calculadora  {
         String operacao,
         String n2,
         String esperado
-    ){ try {
+    ){ 
+        // Personaliza o nome da execução no menu lateral do Allure com os dados do CSV
+        // Cria uma tabela de parâmetros no relatório para facilitar a conferência da massa
+    Allure.getLifecycle().updateTestCase(result -> result.setName("Soma de " + n1 + " + " + n2 + " (ID: " + id + ")"));
+    Allure.parameter("Primeiro Número", n1);
+    Allure.parameter("Operação", operacao);
+    Allure.parameter("Segundo Número", n2);
+    Allure.parameter("Resultado Esperado", esperado);
+    
+    try {
         // 1. Inicia o motor e a página
         Base.iniciarDriver(); // Acorda o Sauce Labs/Appium
 
@@ -81,14 +91,14 @@ public class Calculadora  {
     }
 
     // 4. Execução dos passos usando o objeto 'massa'
-    page.clicarNumero(Integer.parseInt(massa.numero1));
+    page.clicarNumero(massa.numero1);
     
     // Logica para escolher a operação 
     if (massa.operacao.equalsIgnoreCase("soma")) {
-        page.clicarOperaçao();
+        page.clicarOperacao();
     }
     
-    page.clicarNumero(Integer.parseInt(massa.numero2));
+    page.clicarNumero(massa.numero2);
     page.clicarIgual();
 
     // 5. Validação (Assert)
@@ -99,7 +109,7 @@ public class Calculadora  {
         // Encerra a sessão no Sauce Labs 
         // para não dar o timeout de 90 segundos
         if (Base.driver != null) {
-            Base.driver.quit();
+            Base.encerrarDriver();;
            }
         }
     }

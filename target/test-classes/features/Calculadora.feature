@@ -11,10 +11,6 @@
     E seleciono o botao igual 
     Entao o visor deve exibir o resultado <resultado>
 
-    Exemplos: 
-        |num1   |num2   |resultado  |          
-        |3      |5      |"8"        |
-        |3      |7      |"10"       |
-        |5      |4      |"9"        |
+  
 
   
