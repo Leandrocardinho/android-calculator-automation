@@ -26,6 +26,15 @@ public class CalculadoraPage extends CommonPage {
     @AndroidFindBy(id = "com.google.android.calculator:id/clr")
     private WebElement botaoLimpar;
 
+    @AndroidFindBy(id = "com.google.android.calculator:id/op_sub")
+    private WebElement botaoSubtracao;
+
+    @AndroidFindBy(id = "com.google.android.calculator:id/op_mul")
+    private WebElement botaoMultiplicacao;
+
+    @AndroidFindBy(id = "com.google.android.calculator:id/op_div")
+    private WebElement botaoDivisao;
+
     // MÉTODOS DE AÇÃO 
 
     @Step("Clicando no número: {0}")    // Log para o relatório do Allure
@@ -59,6 +68,18 @@ public class CalculadoraPage extends CommonPage {
     public void clicarLimpar() {
         botaoLimpar.click();
     }
+
+    @Step("Clicando em Subtração (-)")
+    public void clicarSubtracao() {
+         botaoSubtracao.click(); }
+
+    @Step("Clicando em Multiplicação (×)")
+    public void clicarMultiplicacao() { 
+        botaoMultiplicacao.click(); }
+
+    @Step("Clicando em Divisão (÷)")
+    public void clicarDivisao() {
+         botaoDivisao.click(); }
 
     
 }

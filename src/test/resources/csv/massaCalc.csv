@@ -1,0 +1,5 @@
+id,numero1,operacao,numero2,resultadoEsperado
+1,10,soma,5,15
+2,20,subtracao,8,12
+3,5,multiplicacao,4,20
+4,10,divisao,2,5

@@ -20,7 +20,7 @@ public class Base {
     private static URL getUrl() {
         try {
             // Lembre de manter sua URL do Sauce Labs aqui
-            return new URL("SUA URL AQUI");
+            return new URL("URL AQUI");
         } catch (MalformedURLException e) {
             e.printStackTrace();
         }
@@ -34,7 +34,7 @@ public class Base {
             .amend("appium:platformVersion", "9.0")
             .amend("appium:deviceName", "Google Pixel 2 Emulator")
             .amend("appium:deviceOrientation", "portrait")
-            .amend("appium:app", "storage:25545f20-46ed-49c3-b7a8-c260d9921fc7")
+            .amend("appium:app", "storage:f07290e4-bdd8-4f92-ac6d-3903796d281d")
             .amend("appium:automationName", "UiAutomator2")
             .amend("sauce:options", Map.of("name", "Teste Calculadora BDD - " + System.currentTimeMillis()))
             .amend("appium:newCommandTimeout", 3600);

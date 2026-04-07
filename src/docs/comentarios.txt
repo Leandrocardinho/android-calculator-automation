@@ -4,8 +4,10 @@ mvn clean test -Dsurefire.includeJUnit5Engines=cucumber -Dcucumber.features="src
 #Forçando test com grue 
 mvn test -Dcucumber.options="src/test/resources/features --glue steps"
 
+#Passando o caminho da calculadora
 mvn clean test -Dcucumber.features="src/test/resources/features/CalculadoraPage.feature"
 
-comando para gerar relatorio Allure Report
-
+##comando para gerar relatorio Allure Report
 "/c/HD HP/Automacao Testes/allure-2.38.1/bin/allure" serve target/allure-results
+
+
